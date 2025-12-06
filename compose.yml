@@ -1,10 +1,13 @@
 services:
   selenium-python:
-    build: .
-    entrypoint:
-      - /bin/bash
+    build:
+      args:
+        DOCKER_IMAGE_BASE: ${DOCKER_IMAGE_BASE:?err}
+        VERSION_UV: ${VERSION_UV:?err}
+        VERSION_CHROMEDRIVER: ${VERSION_CHROMEDRIVER:?err}
+        VERSION_CHROMIUMDRIVER: ${VERSION_CHROMIUMDRIVER:?err}
+      context: .
     image: futureys/selenium-python:development
-    user: root
     volumes:
       - .:/workspace
       - /workspace/.selenium-cache

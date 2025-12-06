@@ -1,7 +1,0 @@
-services:
-  selenium-python:
-    build: .
-    image: futureys/selenium-python:development
-    volumes:
-      - .:/workspace
-      - /workspace/.selenium-cache

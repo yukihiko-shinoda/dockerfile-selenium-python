@@ -30,4 +30,4 @@ jobs:
         env:
           DOCKER_TAG: test
       - uses: actions/checkout@v6
-      - run: docker compose -f compose.test.yml run --rm selenium-python python --help
+      - run: docker compose run --rm selenium-python python --help
